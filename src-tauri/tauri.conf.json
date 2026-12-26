@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sovereign",
+  "version": "1.0.7",
+  "identifier": "rocks.sovereign",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Sovereign",
+        "width": 1152,
+        "height": 720,
+        "minWidth": 1152,
+        "minHeight": 720,
+        "resizable": false,
+        "maximizable": false,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": true,
+        "center": true,
+        "shadow": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https: data: blob:; media-src 'self' asset: data: blob:; font-src 'self' asset: data:; connect-src ipc: http://ipc.localhost https://ipc.localhost 'self' wss://ws.svrn.online https://auth.svrn.online https://cdn.svrn.online https://file.svrn.online; frame-src 'none'; object-src 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": ["resources/Assets.car"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://file.svrn.online/update.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg3N0FGQzA1NTA4QzdGM0YKUldRL2Y0eFFCZng2aDR5SEZ2aXhjL1E1SzJ1QjdBZC8zWDBZU1VKbkwvM1JxbFA2TnV5K0F6WngK",
+      "windows": {
+        "installMode": "passive"
+      }
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": ["sovereign"]
+      }
+    }
+  }
+}

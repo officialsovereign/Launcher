@@ -1,0 +1,617 @@
+@keyframes sigma {
+  0% {
+    box-shadow: inset 0 0 0 1.5px var(--border);
+    opacity: 1
+  }
+
+  50% {
+    box-shadow: var(--ring-hover);
+    opacity: .7
+  }
+
+  to {
+    box-shadow: inset 0 0 0 1.5px var(--border);
+    opacity: 1
+  }
+}
+
+@keyframes scaleDown {
+  0% {
+    transform: scale(1)
+  }
+
+  40% {
+    transform: scale(.85)
+  }
+
+  60% {
+    transform: scale(.85)
+  }
+
+  to {
+    transform: scale(1)
+  }
+}
+
+@keyframes softLightSweep {
+  0% {
+    left: -150%
+  }
+
+  to {
+    left: 150%
+  }
+}
+
+@keyframes spinBoxFlash {
+  0% {
+    box-shadow: inset 0 0 0 2px var(--border-hover)
+  }
+
+  5% {
+    box-shadow: inset 0 0 0 2px var(--border-hover)
+  }
+
+  10% {
+    box-shadow: inset 0 0 0 2px var(--border-hover)
+  }
+
+  15% {
+    box-shadow: inset 0 0 0 2px var(--border-hover)
+  }
+
+  30% {
+    box-shadow: inset 0 0 0 2px var(--border-hover)
+  }
+
+  to {
+    box-shadow: inset 0 0 0 1.5px var(--border)
+  }
+}
+
+.vault-roulette-spin-box {
+  width: 100%;
+  height: 115px;
+  background: radial-gradient(circle at 39% 83%, #00000009 25%, #ffffff52 500%);
+  border-radius: var(--radius-container);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: var(--transition-hover)
+}
+
+.spin-box-winner {
+  animation: spinBoxFlash 2s ease-in-out forwards
+}
+
+.vault-roulette-betting-input:hover {
+  box-shadow: var(--ring-hover)
+}
+
+.vault-roulette-bet-header {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%
+}
+
+.vault-roulette-quick-bet-box:hover {
+  box-shadow: var(--ring-hover)
+}
+
+.vault-roulette-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3)
+}
+
+.vault-roulette-betting-input {
+  grid-column: 1 / 4;
+  width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0px var(--space-4);
+  animation-delay: 30ms;
+  opacity: 0
+}
+
+.vault-roulette-quick-bet-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius);
+  height: 36px;
+  width: 100%;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition-hover);
+  opacity: 0
+}
+
+.vault-preset-container {
+  border-radius: var(--radius);
+  display: flex;
+  box-sizing: border-box;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--space-2)
+}
+
+.vault-roulette-pack-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: 1;
+  gap: var(--space-3)
+}
+
+.vault-roll-grid {
+  display: flex;
+  gap: var(--space-3);
+  flex: 1;
+  flex-direction: column
+}
+
+.vault-roulette-pack-box {
+  width: 100%;
+  height: 142px;
+  background: radial-gradient(circle at 39% 83%, #00000009 25%, #ffffff52 500%);
+  border-radius: var(--radius-container);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  padding-top: 10px;
+  box-sizing: border-box;
+  background-Position: right;
+  background-Repeat: no-repeat;
+  font-weight: 600;
+  font-size: 10px;
+  position: relative;
+  transition: box-shadow var(--dur-hover) var(--ease-smooth)
+}
+
+.vault-roulette-pack-box-bet-text {
+  position: absolute;
+  font-weight: 600;
+  font-size: 10px;
+  top: 15px;
+  inset-inline-start: 15px;
+  transition: var(--transition-hover)
+}
+
+.vault-roulette-pack-box-bet-multi {
+  position: absolute;
+  font-weight: 600;
+  font-size: 12px;
+  top: 40px;
+  inset-inline-start: 15px;
+  transition: var(--transition-hover)
+}
+
+.vault-roulette-pack-box-bet-button {
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius);
+  position: relative;
+  top: 40px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  transition: box-shadow var(--dur-hover) var(--ease-smooth);
+  z-index: 10
+}
+
+.vault-roulette-pack-box-bet-button:not([aria-disabled=true]):hover {
+  box-shadow: var(--ring-hover)
+}
+
+.vault-roulette-pack-box-bet-blur {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius);
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(40px);
+  pointer-events: none
+}
+
+.vault-roulette-pack-box-bet-foreground {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  transition: opacity var(--dur-hover) var(--ease-smooth)
+}
+
+.vault-roulette-bet-total-container {
+  width: 100%;
+  height: auto;
+  position: relative;
+  display: flex;
+  gap: var(--space-3)
+}
+
+.vault-roulette-bet-total-box {
+  width: 100%;
+  height: 36px;
+  background: radial-gradient(circle at 39% 83%, #00000009 25%, #ffffff1a 500%);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+  background-position: right;
+  background-repeat: no-repeat;
+  font-weight: 600;
+  font-size: 10px;
+  position: relative;
+  transition: var(--transition-hover);
+  overflow: hidden
+}
+
+.vault-roulette-bet-total-left {
+  display: flex;
+  justify-content: flex-start;
+  flex-grow: 1
+}
+
+.vault-roulette-bet-total-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end
+}
+
+.vault-roulette-bet-total-text {
+  margin-inline-end: 5px
+}
+
+.vault-vbucks-icon {
+  margin-inline-start: 5px;
+  width: 10px;
+  height: auto;
+  object-fit: cover;
+  transition: transform var(--dur-hover-slow) var(--ease-smooth);
+  transform-origin: center center;
+  will-change: transform;
+  z-index: 1;
+  position: relative
+}
+
+.vault-roulette-bet-list-container {
+  width: 100%;
+  height: auto;
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  flex-direction: row
+}
+
+.vault-roulette-bet-list-box {
+  width: 100%;
+  background: radial-gradient(circle at 39% 83%, #00000009 25%, #ffffff1a 500%);
+  border-radius: var(--radius-container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-weight: 600;
+  font-size: 10px;
+  position: relative;
+  height: fit-content;
+  max-height: 180px;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  overflow-y: auto;
+  transition: var(--transition-hover)
+}
+
+.vault-roulette-bet-user-box {
+  width: 100%;
+  height: 36px;
+  background: radial-gradient(circle at 39% 83%, #00000009 25%, #ffffff1a 500%);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3);
+  box-sizing: border-box;
+  background-position: right;
+  background-repeat: no-repeat;
+  font-weight: 600;
+  font-size: 10px;
+  position: relative;
+  transition: var(--transition-hover)
+}
+
+.vault-user-info-container {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  overflow: hidden
+}
+
+.vault-user-image-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  align-items: center
+}
+
+.vault-user-image {
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff1a;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  border-radius: 50%;
+  corner-shape: round;
+  background-size: cover;
+  background-position: center
+}
+
+.vault-user-details {
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: 9px
+}
+
+.vault-username {
+  font-weight: 600;
+  font-size: 10px
+}
+
+.vault-roulette-user-left {
+  display: flex;
+  justify-content: flex-start;
+  flex-grow: 1
+}
+
+.vault-roulette-user-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end
+}
+
+.vault-roulette-user-text {
+  margin-inline-end: 5px
+}
+
+.vault-user-vbucks-icon {
+  margin-inline-start: 5px;
+  width: 10px;
+  height: auto;
+  object-fit: cover;
+  transition: transform var(--dur-hover-slow) var(--ease-smooth);
+  transform-origin: center center;
+  will-change: transform;
+  z-index: 1;
+  position: relative
+}
+
+.vault-slider-container {
+  width: 100%;
+  position: relative
+}
+
+.slider-container {
+  position: relative;
+  height: 72px;
+  overflow: hidden
+}
+
+.center-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  z-index: 10;
+  background: #ffffff14;
+  transform: translate(-50%)
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  gap: 10px
+}
+
+.box,
+.box-winner {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  opacity: .7
+}
+
+.box-winner {
+  position: relative;
+  animation: scaleDown 2.4s var(--ease-out) forwards, sigma 2.4s var(--ease-out) forwards;
+  overflow: hidden
+}
+
+.box-winner:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, #fff0 35%, #ffffff4d, #fff0 65%);
+  filter: blur(12px);
+  animation: softLightSweep 2s ease-in-out 1
+}
+
+.vault-slider-image-icon-box {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--border)
+}
+
+.vault-slider-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  opacity: .8
+}
+
+.default-span {
+  transition: var(--transition-hover)
+}
+
+.vault-roulette-timer-line {
+  position: relative;
+  width: 100%;
+  height: 1.5px;
+  border-radius: var(--radius);
+  background-color: #ffffff14;
+  overflow: hidden;
+  animation-delay: 30ms;
+  opacity: 0
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  height: 100%;
+  transition: width 50ms linear
+}
+
+.progress-fill {
+  background-color: #ffb92c97;
+  z-index: 1
+}
+
+.vault-roulette-history {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap
+}
+
+.vault-roulette-history-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 16px
+}
+
+.vault-roulette-history-label {
+  color: var(--text-muted);
+  font-weight: 500
+}
+
+.vault-roulette-history-count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1)
+}
+
+.vault-roulette-history-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #ffffff2e
+}
+
+.vault-roulette-history-tiles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px
+}
+
+.vault-roulette-history-tile {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  animation: roulette-history-in var(--dur-hover) var(--ease-smooth) backwards;
+  transition: box-shadow var(--dur-hover) var(--ease-smooth)
+}
+
+.vault-roulette-history-tile--latest {
+  box-shadow: inset 0 0 0 2px var(--border-active)
+}
+
+.vault-roulette-history-tile img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  pointer-events: none
+}
+
+@keyframes roulette-history-in {
+  0% {
+    opacity: 0;
+    transform: scale(.7)
+  }
+}
+
+.vault-roulette-history-empty {
+  color: var(--text-muted);
+  font-weight: 500
+}
+
+.vault-roulette-timer-line--low .progress-fill {
+  animation: roulette-timer-blink .42s ease-in-out infinite alternate
+}
+
+@keyframes roulette-timer-blink {
+  0% {
+    opacity: 1
+  }
+
+  to {
+    opacity: .25
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .vault-roulette-history-tile,
+  .vault-roulette-timer-line--low .progress-fill {
+    animation: none
+  }
+}
